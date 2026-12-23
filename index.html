@@ -3,13 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5laba</title>
+    <title>5laba — Великий сайт Аскера</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- Фоновый canvas для частиц -->
+<canvas id="bg-canvas"></canvas>
+<!-- Canvas для конфетти и эффектов -->
+<canvas id="fx-canvas"></canvas>
+
+<!-- Контейнер для всплывающих уведомлений -->
+<div id="toast-container"></div>
+
 <header id="start">
-  <h1 class="zagolovok" id="zagolovok">Великий сайт</h1>
+  <h1 class="zagolovok" id="zagolovok" title="Нажми на меня 5 раз 😉">Великий сайт</h1>
+  
+  <div class="theme-switcher">
+    <button class="theme-btn active" data-theme="default" title="Стандартная тема">☀️</button>
+    <button class="theme-btn" data-theme="dark" title="Тёмная тема">🌙</button>
+    <button class="theme-btn" data-theme="barca" title="Тема Барселоны">🔵🔴</button>
+    <button class="theme-btn" data-theme="mars" title="Тема Марса">🔴🚀</button>
+  </div>
+
   <nav>
     <ul>
       <li><a href="#about_me" class="link">Обо мне</a></li>
@@ -21,27 +37,31 @@
 
 <main>
 
-  <!-- Блок "Обо мне" теперь ПЕРВЫЙ (поменял местами со слайдером) -->
-  <div class="information" id="about_me">
+  <!-- Блок "Обо мне" -->
+  <div class="information reveal" id="about_me">
     <h1 class="aboutme">Обо мне:</h1>
     <p>Меня зовут Аскер, мне 17 лет, родился в КБР</p>
-    <p>Хобби: играть в MARVEL, болеть за барселону</p>
-    <p>Планы на будущее: Слетать на марс, не отчислиться</p>
+    <p>Хобби: играть в <span class="secret-word" id="egg-marvel" title="Кликни 😉">MARVEL</span>, болеть за <span class="secret-word" id="egg-barca" title="Кликни 😉">барселону</span></p>
+    <p>Планы на будущее: Слетать <span class="secret-word" id="egg-mars" title="Кликни 😉">на марс</span>, не отчислиться</p>
+    <p class="hint-text">💡 Подсказка: попробуй покликать по выделенным словам или набери на клавиатуре <b>barca</b>, <b>mars</b>, <b>marvel</b>.</p>
   </div>
 
-  <!-- Слайдер теперь ПОСЛЕ информации -->
-  <div class="slider" id="slider">
+  <!-- Слайдер -->
+  <div class="slider reveal" id="slider">
     <div class="slides">
       <div class="slide active"><img src="img/slide1.jpg" alt="Слайд 1"></div>
       <div class="slide"><img src="img/slide2.jpg" alt="Слайд 2"></div>
       <div class="slide"><img src="img/slide3.jpg" alt="Слайд 3"></div>
     </div>
-    <button class="btn prev" onclick="moveSlide(-1)">&#10094;</button>
-    <button class="btn next" onclick="moveSlide(1)">&#10095;</button>
+    <div class="slider-progress"><div class="slider-progress-bar" id="slider-bar"></div></div>
+    <div class="slider-counter" id="slider-counter">1 / 3</div>
+    <button class="btn prev" onclick="moveSlide(-1)" aria-label="Назад">&#10094;</button>
+    <button class="btn next" onclick="moveSlide(1)" aria-label="Вперёд">&#10095;</button>
+    <div class="dots" id="slider-dots"></div>
   </div>
 
   <!-- Форма -->
-  <div class="login" id="login">
+  <div class="login reveal" id="login">
     <h2 class="form-title">Оставить отзыв</h2>
 
     <label for="name">Введите имя:</label>
@@ -54,14 +74,27 @@
     <input type="text" id="message" class="layout" placeholder="Ваш отзыв...">
 
     <label for="captcha">Введите капчу:</label>
-    <input type="text" id="captcha" class="layout" placeholder="Код с картинки">
+    <input type="text" id="captcha" class="layout" placeholder="Код с картинки (SMASH)">
 
-    <img src="img/captcha.jpg" class="captcha" alt="Капча">
-    <button class="finish">Отправить форму</button>
+    <img src="img/captcha.jpg" class="captcha" id="captcha-img" alt="Капча" title="Нажми, чтобы обновить капчу">
+    
+    <div class="form-actions">
+      <button class="finish" id="submit-btn">Отправить форму</button>
+      <button type="button" class="finish secondary" id="random-review-btn">🎲 Случайный отзыв</button>
+    </div>
+
+    <div class="reviews-list" id="reviews-list"></div>
   </div>
 
 </main>
-<button class="upper"><a href="#start" class="upperbutton">Наверх</a></button>
+
+<button class="upper" id="upper-btn" title="Наверх">
+  <svg class="progress-ring" width="60" height="60">
+    <circle class="progress-ring__bg" cx="30" cy="30" r="26"/>
+    <circle class="progress-ring__circle" id="scroll-circle" cx="30" cy="30" r="26"/>
+  </svg>
+  <a href="#start" class="upperbutton">Наверх</a>
+</button>
 
 <script src="app.js"></script>
 </body>
