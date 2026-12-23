@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5laba</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="start">
+  <h1 class="zagolovok" id="zagolovok">Великий сайт</h1>
+  <nav>
+    <ul>
+      <li><a href="#about_me" class="link">Обо мне</a></li>
+      <li><a href="#slider" class="link">Галерея</a></li>
+      <li><a href="#login" class="link">Отзыв</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Блок "Обо мне" теперь ПЕРВЫЙ (поменял местами со слайдером) -->
+  <div class="information" id="about_me">
+    <h1 class="aboutme">Обо мне:</h1>
+    <p>Меня зовут Аскер, мне 17 лет, родился в КБР</p>
+    <p>Хобби: играть в MARVEL, болеть за барселону</p>
+    <p>Планы на будущее: Слетать на марс, не отчислиться</p>
+  </div>
+
+  <!-- Слайдер теперь ПОСЛЕ информации -->
+  <div class="slider" id="slider">
+    <div class="slides">
+      <div class="slide active"><img src="img/slide1.jpg" alt="Слайд 1"></div>
+      <div class="slide"><img src="img/slide2.jpg" alt="Слайд 2"></div>
+      <div class="slide"><img src="img/slide3.jpg" alt="Слайд 3"></div>
+    </div>
+    <button class="btn prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="btn next" onclick="moveSlide(1)">&#10095;</button>
+  </div>
+
+  <!-- Форма -->
+  <div class="login" id="login">
+    <h2 class="form-title">Оставить отзыв</h2>
+
+    <label for="name">Введите имя:</label>
+    <input type="text" id="name" class="layout" placeholder="Например, Иван">
+
+    <label for="phone">Введите номер телефона:</label>
+    <input type="tel" id="phone" class="layout" placeholder="+7 999 123-45-67">
+
+    <label for="message">Введите сообщение:</label>
+    <input type="text" id="message" class="layout" placeholder="Ваш отзыв...">
+
+    <label for="captcha">Введите капчу:</label>
+    <input type="text" id="captcha" class="layout" placeholder="Код с картинки">
+
+    <img src="img/captcha.jpg" class="captcha" alt="Капча">
+    <button class="finish">Отправить форму</button>
+  </div>
+
+</main>
+<button class="upper"><a href="#start" class="upperbutton">Наверх</a></button>
+
+<script src="app.js"></script>
+</body>
+</html>

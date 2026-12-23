@@ -1,0 +1,265 @@
+/* ===== БАЗА ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f1de;
+    color: #2d2d2d;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+    background: conic-gradient(
+        from 0deg at 0% 0%,
+        #f4f1de,
+        #f2cc8f,
+        #e07a5f,
+        #81b29a,
+        #3d405b,
+        #f4f1de
+    );
+    background-attachment: fixed;   /* фон не скроллится вместе с контентом */
+    color: #2d2d2d;
+    line-height: 1.6;
+}   
+
+
+/* ===== HEADER ===== */
+header {
+    background-color: #3d405b;
+    color: #f4f1de;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    height: 50px;
+    width: auto;
+    border-radius: 50%;
+}
+
+.zagolovok {
+    font-size: 24px;
+    color: #f2cc8f;
+    flex: 1;              /* оставляем — чтобы навигация уехала вправо */
+    text-align: left;     /* было center — теперь слева */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+nav a.link {
+    color: #f4f1de;
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 2px solid #f2cc8f;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+}
+
+nav a.link:hover {
+    background-color: #e07a5f;
+}
+
+/* ===== СЛАЙДЕР ===== */
+.slider {
+    position: relative;
+    max-width: 900px;
+    margin: 30px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #3d405b;
+}
+
+.slides {
+    position: relative;
+    width: 100%;
+    height: 400px;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #f2cc8f;
+    color: #3d405b;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #e07a5f;
+    color: #f4f1de;
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* ===== ИНФОРМАЦИЯ ===== */
+.information {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 2px solid #3d405b;
+    border-radius: 12px;
+}
+
+.aboutme {
+    color: #e07a5f;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.information p {
+    font-size: 17px;
+    margin: 10px 0;
+    padding-left: 15px;
+    border-left: 4px solid #81b29a;
+}
+
+/* ===== ФОРМА ===== */
+.login {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #3d405b;
+    color: #f4f1de;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 8px;
+    color: #f2cc8f;
+}
+
+.layout {
+    padding: 10px 14px;
+    border: 2px solid #f2cc8f;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #f4f1de;
+    color: #3d405b;
+    outline: none;
+}
+
+.layout:focus {
+    border-color: #e07a5f;
+    background-color: #ffffff;
+}
+
+.captcha {
+    width: 160px;
+    border: 2px solid #f2cc8f;
+    border-radius: 6px;
+    margin: 5px 0;
+    margin-left: 135px;
+}
+
+.finish {
+    margin-top: 15px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #e07a5f;
+    color: #f4f1de;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.finish:hover {
+    background-color: #f2cc8f;
+    color: #3d405b;
+}
+
+/* ===== КНОПКА "НАВЕРХ" ===== */
+.upper {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border: 2px solid #3d405b;
+    border-radius: 50%;
+    background-color: #f2cc8f;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.upperbutton {
+    color: #3d405b;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.upper:hover {
+    background-color: #e07a5f;
+}
+
+.upper:hover .upperbutton {
+    color: #f4f1de;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .slides {
+        height: 250px;
+    }
+
+    .information,
+    .login {
+        margin: 30px 15px;
+        padding: 20px;
+    }
+}
